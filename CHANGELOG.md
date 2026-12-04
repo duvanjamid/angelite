@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.0.0 — first npm release of the current AngeLite
+
+- npm only had an older `2.0.0` with previous code: versions 1.0.0 and 1.1.0 were released on GitHub but never published to npm. The number jumps to 3.0.0 so that installing the package gives the current framework.
+- **Breaking for `2.0.0` users:** this is a different code base. See the 1.0.0 and 1.1.0 entries below.
+- Contribution files and Git Flow: code of conduct, issue forms, code owners and a branch-name check.
+
 ## 1.1.0 — English by default
 
 - **UI defaults are English:** `closeLabel` is `'Close'`, `removeLabel` `'Remove'`, `Spinner` `'Loading'`, `Pagination` `'Previous'`/`'Next'`/`'Pagination'` and `'Page N'` on page buttons, `Combobox` `'Search…'`/`'No matches'`, `Table` `'No data'`, `CodeBlock` `'Copy'`/`'Copied'`, `Dropdown` `'Menu'`, `Popover` `'Open'`, `Progress`/`Stepper` `'Progress'`, `Rating` `'Rating'`, `Breadcrumb` `'Breadcrumb'`, `EmptyState` `'No results'`. Pass the inputs to localize them. **Behaviour change** for anyone relying on the old Spanish defaults.
