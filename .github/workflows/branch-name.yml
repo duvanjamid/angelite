@@ -1,0 +1,22 @@
+name: Git Flow
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited]
+
+permissions: {}
+
+jobs:
+  branch:
+    name: branch name
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          HEAD: ${{ github.head_ref }}
+          BASE: ${{ github.base_ref }}
+        run: |
+          case "$BASE:$HEAD" in
+            develop:feature/*|develop:fix/*|develop:release/*|develop:hotfix/*|develop:main|develop:dependabot/*) ;;
+            main:release/*|main:hotfix/*) ;;
+            *) echo "Branch '$HEAD' cannot target '$BASE'. See CONTRIBUTING.md (Git Flow)."; exit 1 ;;
+          esac
