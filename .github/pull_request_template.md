@@ -1,3 +1,5 @@
+<!-- Git Flow: feature/* and fix/* target develop; only release/* and hotfix/* target main. -->
+
 ## Summary
 
 <!-- What changes and why. -->

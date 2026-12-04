@@ -1,16 +1,25 @@
 version: 2
 updates:
   - package-ecosystem: npm
+    target-branch: develop
+    commit-message:
+      prefix: fix
     directory: /
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
   - package-ecosystem: npm
+    target-branch: develop
+    commit-message:
+      prefix: fix
     directory: /benchmarks
     schedule:
       interval: monthly
     open-pull-requests-limit: 3
   - package-ecosystem: github-actions
+    target-branch: develop
+    commit-message:
+      prefix: fix
     directory: /
     schedule:
       interval: weekly

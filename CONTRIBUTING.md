@@ -4,7 +4,7 @@ Thanks for your interest in contributing to AngeLite! This document explains how
 
 ## Code of conduct
 
-By taking part in this project you agree to keep the space respectful and collaborative. Be kind, patient and welcoming to everyone.
+By taking part in this project you agree to the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Performance
 
@@ -29,13 +29,39 @@ npm install
 npm test
 ```
 
-### Git workflow
+## Git Flow
 
-1. Create a branch: `git checkout -b feature/your-feature` or `git checkout -b fix/the-bug`.
-2. Make your changes following the code conventions.
-3. Make sure the checks pass: `npm test`, `npm run typecheck`, `npm run size`.
-4. Commit with a descriptive message, for example `git commit -m "feat: add the @defer block"`.
-5. Push the branch and open a pull request on GitHub.
+We use [Git Flow](https://nvie.com/posts/a-successful-git-branching-model/).
+
+| Branch | Starts from | Merges into | Purpose |
+|---|---|---|---|
+| `main` | | | Released code. Every merge that bumps the version is published. |
+| `develop` | `main` | | Integration branch and default target for pull requests. |
+| `feature/<name>` | `develop` | `develop` | New functionality, documentation, maintenance. |
+| `fix/<name>` | `develop` | `develop` | Bug fixes that can wait for the next release. |
+| `release/<version>` | `develop` | `main`, then `develop` | Version bump and changelog. |
+| `hotfix/<name>` | `main` | `main`, then `develop` | Urgent fixes to released code. |
+
+No other prefixes are accepted; a CI check enforces this.
+
+1. Fork the repository and clone your fork.
+2. `git switch develop && git pull`
+3. `git switch -c feature/your-feature` (or `fix/the-bug`).
+4. Make your changes and run `npm test`, `npm run typecheck`, `npm run size`.
+5. Push and open a pull request against `develop`.
+
+## Issues
+
+- Search existing issues first, then use the bug report or feature request template.
+- For anything large, open an issue and agree on the approach before writing code.
+- Security problems are reported privately, see [SECURITY.md](SECURITY.md).
+
+## Pull requests and approvals
+
+- One topic per pull request, with tests and documentation.
+- All CI checks must pass.
+- A code owner (see [`.github/CODEOWNERS`](.github/CODEOWNERS)) must approve before merging.
+- New commits dismiss earlier approvals, and all review conversations must be resolved.
 
 ## Code conventions
 
@@ -53,11 +79,10 @@ We follow [Conventional Commits](https://www.conventionalcommits.org/):
 - `feat`: a new feature
 - `fix`: a bug fix
 - `docs`: documentation changes
-- `style`: changes that do not affect the meaning of the code (whitespace, formatting…)
 - `refactor`: code changes that neither fix a bug nor add a feature
 - `perf`: changes that improve performance
 - `test`: adding or fixing tests
-- `chore`: changes to the build process or tooling
+- `ci`: changes to the build, CI or tooling
 
 Example: `feat(router): add support for nested routes`.
 
