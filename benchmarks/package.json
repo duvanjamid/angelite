@@ -9,7 +9,7 @@
     "probe:security": "node security-probe.mjs"
   },
   "dependencies": {
-    "@angular/build": "^20.0.0",
+    "@angular/build": "^22.3.1",
     "@angular/cli": "^20.3.40",
     "@angular/common": "^20.0.0",
     "@angular/compiler": "^20.0.0",
